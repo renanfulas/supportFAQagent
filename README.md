@@ -10,6 +10,8 @@
 
 # supportFAQagent
 
+[![merged PRs](https://img.shields.io/github/issues-search?query=repo%3Arenanfulas%2FsupportFAQagent%20is%3Apr%20is%3Amerged&label=merged%20PRs&color=2ea44f)](https://github.com/renanfulas/supportFAQagent/pulls?q=is%3Apr+is%3Amerged) [![CI](https://github.com/renanfulas/supportFAQagent/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/renanfulas/supportFAQagent/actions/workflows/ci.yml)
+
 Agente de suporte com RAG para responder duvidas recorrentes de VPS, WhatsApp e automacoes com seguranca, rastreabilidade e escalonamento humano.
 
 O `supportFAQagent` transforma conhecimento tecnico versionado em respostas consistentes, auditaveis e reutilizaveis por dominio. O mesmo nucleo atende hoje dominios diferentes com personas e politicas proprias: `suporte-vps-whatsapp` (atendimento tecnico de VPS, WhatsApp e automacoes) e `vendas` (qualificacao consultiva e recomendacao de planos), com dominios adicionais de suporte em preparacao — a tese de reutilizacao por dominio deixou de ser promessa e virou operacao.
