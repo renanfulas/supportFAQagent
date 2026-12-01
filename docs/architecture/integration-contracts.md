@@ -236,7 +236,7 @@ Saida atual:
   "answer": "resposta ao usuario",
   "escalated": false,
   "handoff_reasons": [],
-  "references": ["qrcode-whatsapp.md"],
+  "references": ["knowledge/faqs/qrcode-whatsapp.md"],
   "support_code": "uuid",
   "error_code": null
 }
@@ -399,11 +399,20 @@ remocao do n8n; consulte apenas como referencia legada.
 
 Contrato atual de `references`:
 
-- hoje a API retorna uma lista de fontes rastreaveis do retrieval atual
-- no estado atual do MVP, essas fontes costumam ser caminhos de arquivo em `domains/.../knowledge/...`
-- com `RETRIEVAL_BACKEND=pgvector`, essas fontes continuam serializadas como
-  caminhos rastreaveis de conhecimento versionado, preservando o contrato
-  publico mesmo quando a busca vem do PostgreSQL
+- a API retorna uma lista de fontes rastreaveis do retrieval, uma por trecho
+  recuperado e na mesma ordem (pode repetir o mesmo arquivo)
+- cada fonte e o caminho do arquivo relativo a raiz do dominio, em formato
+  POSIX: `knowledge/faqs/qrcode-whatsapp.md`
+- fonte que ja e URL `http(s)` (loader do GitHub) volta como esta
+- a API nunca devolve caminho do host (`/srv/client-pack/...`, `/opt/...`,
+  `D:\...`): fonte fora da raiz do dominio volta so com o nome do arquivo
+- vale para `/chat`, `/web/chat` e os demais canais; a normalizacao fica em
+  `app/orchestration/references.py` e e coberta por `tests/test_public_references.py`
+- o caminho absoluto continua so por dentro (chave da ingestao e do pgvector);
+  registros gravados antes desta regra em `messages.message_references` podem
+  ter o caminho absoluto
+- com `RETRIEVAL_BACKEND=pgvector`, essas fontes continuam serializadas do
+  mesmo jeito, preservando o contrato publico mesmo quando a busca vem do PostgreSQL
 - na persistencia relacional, esse mesmo campo continua serializavel em JSON sem quebrar consumidores
 - o contrato que outras frentes devem assumir hoje e `list[str]`
 - se no futuro o backend passar a carregar metadados mais ricos de retrieval, isso deve entrar em um campo novo ou versao nova de contrato, sem quebrar `references`
